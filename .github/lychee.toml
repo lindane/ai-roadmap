@@ -1,0 +1,38 @@
+# lychee link checker configuration
+# See: https://lychee.cli.rs/usage/config/
+
+# ---------- Network ----------
+
+# Maximum number of parallel link checks
+max_concurrency = 16
+
+# Timeout per request (seconds)
+timeout = 30
+
+# Retry transient failures (GitHub blob URLs can be slow)
+max_retries = 3
+
+# Wait between retries (seconds); doubled on each attempt
+retry_wait_time = 2
+
+# Accept these HTTP status codes as "OK"
+# 200/206 = success, 301/302/307/308 = redirect (final destination checked)
+accept = [200, 206, 301, 302, 307, 308]
+
+# ---------- Scope ----------
+
+# Only check https:// links (skip http:// which this repo uses for legacy sites)
+scheme = ["https"]
+
+# ---------- Allowlist / Exclude ----------
+
+# File containing URL patterns to skip (one regex per line, # for comments)
+exclude_file = ".github/lychee-exclude.txt"
+
+# ---------- Cache ----------
+
+# Cache successful checks to speed up subsequent runs
+cache = true
+
+# Cache entries expire after 7 days
+max_cache_age = "7d"

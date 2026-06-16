@@ -1,0 +1,14 @@
+# ──────────────────────────────────────────────
+# lychee exclude / allowlist
+# ──────────────────────────────────────────────
+# One URL pattern per line (regex).
+# Lines starting with # are comments.
+# Add domains here that are known to be unreachable
+# from CI (bot-blocking, geo-restricted, or offline).
+# ──────────────────────────────────────────────
+
+# CSDN — returns 403 to non-browser user agents
+https://blog\.csdn\.net/
+
+# ── Add more patterns below as needed ──
+# https://example\.com/unstable-path/

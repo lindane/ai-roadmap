@@ -1,0 +1,49 @@
+name: Link Check
+
+on:
+  push:
+    branches: [master]
+    paths: ['**.md']
+  release:
+    types: [created]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link-check:
+    name: Check HTTPS Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore lychee cache
+        uses: actions/cache@v4
+        with:
+          path: .lycheecache
+          key: lychee-${{ hashFiles('v1.0/README.md', 'README.md') }}
+          restore-keys: lychee-
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Scan the two target files; lychee extracts https:// links from Markdown
+          args: >-
+            --config .github/lychee.toml
+            --github-token ${{ secrets.GITHUB_TOKEN }}
+            v1.0/README.md README.md
+          # Fail the job when broken links are found (non-zero exit)
+          fail: true
+          # Write Markdown report to job summary
+          jobSummary: true
+
+      - name: Save lychee cache
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .lycheecache
+          key: lychee-${{ hashFiles('v1.0/README.md', 'README.md') }}
