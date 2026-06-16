@@ -1,0 +1,19 @@
+name: Check image references
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  validate-images:
+    runs-on: ubuntu-latest
+    name: Validate Markdown image references
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run image reference check
+        run: bash scripts/check-images.sh
