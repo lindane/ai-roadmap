@@ -1,0 +1,19 @@
+name: Check Links
+
+on:
+  push:
+    branches: [master]
+  release:
+    types: [created]
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links in README files
+        run: bash .github/scripts/check-links.sh

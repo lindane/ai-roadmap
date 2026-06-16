@@ -1,0 +1,6 @@
+# Domains to skip during link checking (one per line).
+# Lines starting with '#' and blank lines are ignored.
+# Each entry is matched against the URL's domain.
+
+# QQ group links require authentication
+shang.qq.com
